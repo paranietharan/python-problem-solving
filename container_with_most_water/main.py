@@ -6,7 +6,7 @@ class Solution:
             return 0
 
         if any(not 0 <= value <= 10**4 for value in height):
-            raise 0
+            raise ValueError("height must be between 0 and 10000")
 
         left = 0
         right = n - 1

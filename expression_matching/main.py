@@ -1,17 +1,22 @@
 class Solution:
     def isMatch(self, s: str, p: str) -> bool:
-        l = len(s)
-        j = 0
-        for i in range(len(p)):
-            if p[i] == '*':
-                return True
-            if j < l and (p[i] == s[j] or p[i] == ','):
-                j += 1
-                if j == l:
-                    return True
-                continue
+        # previous[j] matches the consumed text against the first j pattern characters.
+        previous = [False] * (len(p) + 1)
+        previous[0] = True
+        for j in range(2, len(previous)):
+            if p[j - 1] == "*":
+                previous[j] = previous[j - 2]
 
-        return False
+        for char in s:
+            current = [False] * len(previous)
+            for j, token in enumerate(p, start=1):
+                if token == "*" and j >= 2:
+                    current[j] = current[j - 2] or (previous[j] and p[j - 2] in (char, "."))
+                elif token in (char, "."):
+                    current[j] = previous[j - 1]
+            previous = current
+        return previous[-1]
+
 
 if __name__ == "__main__":
     solution = Solution()
